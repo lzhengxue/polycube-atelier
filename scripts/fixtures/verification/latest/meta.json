@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-15T10:55:49Z",
+  "env": {
+    "hostname": "macbook-pro.local",
+    "platform": "Darwin 27.2.0 arm64",
+    "cpu": "Apple M5",
+    "cores": "10",
+    "node": "v24.15.0",
+    "python": "Python 3.14.5"
+  },
+  "engine": {
+    "available": true,
+    "path": "engine/bin/polycube-engine",
+    "sha256": "3f8c3110f2239eac422b82c17dbe8f66f434974bb53af73e5da7a1857aba7b0b",
+    "sizeBytes": 846064,
+    "mtime": "2026-12-15T10:43:31Z"
+  },
+  "quick": false,
+  "commands": [
+    "[PASS] python3 scripts/reference_verify.py --self-check --emit-fixtures scripts/fixtures/reference_cases.json",
+    "[PASS] node scripts/verify_certificates.mjs --self-test",
+    "[PASS] bash engine/tests/run_tests.sh",
+    "[PASS] node scripts/verify_certificates.mjs --run --json-out scripts/fixtures/verification/latest/verify.json --raw-dir scripts/fixtures/verification/latest/raw"
+  ],
+  "referenceSha256": "6fb57d4a9069b5c60cb252bf5e2c71aecb9c101df433f20a29694b2b7ad1ed40",
+  "selfcheck": {
+    "status": "PASS",
+    "summary": "65 项 PASS, 0 项 FAIL",
+    "logFile": "logs/reference_selfcheck.log"
+  },
+  "verifierSelfTest": {
+    "status": "PASS",
+    "logFile": "logs/verifier_selftest.log"
+  },
+  "selftest": {
+    "ran": true,
+    "status": "PASS",
+    "command": "bash engine/tests/run_tests.sh",
+    "exitCode": "0",
+    "logFile": "logs/engine_selftest.log"
+  },
+  "verify": {
+    "status": "PASS",
+    "exitCode": "0",
+    "logFile": "logs/verify.log",
+    "jsonFile": "verify.json"
+  },
+  "overall": {
+    "status": "PASS"
+  }
+}

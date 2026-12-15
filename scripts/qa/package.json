@@ -1,0 +1,14 @@
+{
+  "name": "polycube-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Playwright Chromium environment for E2E acceptance of 三维多连骨牌研究台",
+  "scripts": {
+    "doctor": "node webgl-check.mjs",
+    "e2e": "node ../e2e.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.56.1"
+  }
+}

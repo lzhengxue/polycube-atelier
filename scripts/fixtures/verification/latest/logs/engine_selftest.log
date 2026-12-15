@@ -1,0 +1,17 @@
+PASS test_version                                 0.03s
+PASS test_canonicalize_all_presets                0.03s
+PASS test_canonicalize_chiral_and_meta            0.00s
+PASS test_canonicalize_invalid                    0.02s
+PASS test_invalid_requests                        0.03s
+PASS test_hnf_counts                              0.02s
+PASS test_lattice_tiling_presets                  0.04s
+PASS test_lattice_packing_opt                     0.01s
+PASS test_periodic_exact                          0.24s
+PASS test_lattice_impossible_and_periodic_completion   0.00s
+PASS test_heuristic_tiling_100                    1.65s
+PASS test_heuristic_strategy_and_progress         1.44s
+PASS test_infinite_timeout_soft                   0.54s
+PASS test_finite_core                             0.90s
+PASS test_multithread_smoke                       1.10s
+----------------------------------------------------------------
+engine self-test: 15 run, 0 failed

@@ -1,0 +1,16 @@
+# 本地运行态与缓存（交付目录已包含构建产物与本地 Playwright 缓存，可按需清理）
+.runtime/
+.cache/
+.npm-cache/
+web/node_modules/
+scripts/qa/node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# 工具与临时文件
+.tools/
+.ptc-repl-*.js
+
+# 说明：engine/bin/polycube-engine 与 web/dist/ 为交付构建产物，故意不忽略。
+

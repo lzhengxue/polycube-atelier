@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#070a10" />
+    <meta
+      name="description"
+      content="三维多连骨牌研究台 · 暗夜精密实验室：鼠标/键盘建模、全空间密铺、有限空间堆叠与组合研究。"
+    />
+    <title>多连骨牌研究台 · POLYCUBE ATELIER</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23070a10'/%3E%3Cpath d='M24 7 37 14 24 21 11 14Z' fill='%238bf5e1'/%3E%3Cpath d='M37 14v14L24 35V21Z' fill='%232fb9a8'/%3E%3Cpath d='M11 14v14l13 7V21Z' fill='%2318877f'/%3E%3C/svg%3E"
+    />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #070a10;
+        color: #cbd9e6;
+        font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      }
+      #root {
+        min-height: 100%;
+      }
+      #root:empty::after {
+        content: '正在点亮实验台…';
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #6a7e93;
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        background: radial-gradient(80% 60% at 50% 0%, rgba(42, 88, 122, 0.24), transparent 65%), #070a10;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

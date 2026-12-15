@@ -1,0 +1,29 @@
+{
+  "name": "polycube-atelier-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "三维多连骨牌研究台 · 前端工作台（Vite + React + TypeScript + three.js）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist node_modules/.tmp"
+  },
+  "dependencies": {
+    "lucide-react": "^1.92.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.3",
+    "@types/node": "^24.0.0"
+  }
+}

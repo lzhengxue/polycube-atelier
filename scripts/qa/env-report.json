@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-15T10:24:13.323Z",
+  "playwright": "1.56.1",
+  "browsersPath": "$HOME/Documents/deepseek harness/三维多连骨牌/.cache/ms-playwright",
+  "workingConfig": {
+    "name": "chromium-headless-default",
+    "channel": "default",
+    "args": [],
+    "chromium": "141.0.7390.37",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "results": [
+    {
+      "config": "chromium-headless-default",
+      "channel": "default",
+      "headless": true,
+      "args": [],
+      "chromium": "141.0.7390.37",
+      "ok": true,
+      "probe": {
+        "webgl2": true,
+        "webgl1": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "error": null,
+        "shading": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "drew": true,
+        "glError": 0
+      },
+      "pixel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot": "docs/qa-screenshots/qa-webgl-check-chromium-headless-default.png",
+      "screenshotBytes": 41662,
+      "consoleErrors": [],
+      "elapsedMs": 1524
+    }
+  ]
+}

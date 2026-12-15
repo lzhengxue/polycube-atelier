@@ -1,0 +1,37 @@
+[self-test] 变换与规范化
+  PASS rotations=24, full=48
+  PASS hnfCount(2)=7
+  PASS hnfCount(3)=13
+  PASS hnfCount(4)=35
+  PASS hnfCount(11)=133
+  PASS 正确约化下 B=[[1,1,0],[0,2,0],[0,0,2]] 对 domino 单射
+  PASS 同一例朴素取模误判碰撞
+  PASS 正确约化下含 (1,1,0) 的 4 格集合碰撞
+  PASS (1,1,0) ∈ L
+  PASS B 的轴周期 P=(2,2,2)
+  PASS (2,0,0),(0,2,0),(0,0,2) ∈ L
+  PASS B=[[1,0,1],[0,2,1],[0,0,2]] 轴周期 P=(2,4,2)
+  PASS P∈L
+  PASS chiral7 chiral=true
+  PASS chiral7 rotations=24 full=48
+  PASS domino orientationCounts={1,3,3}
+  PASS lattice-tiling 证书（非对角基）通过
+  PASS 错误格点证书（真实碰撞）被拒绝
+[self-test] HNF 合法性、陪集代表元与轴周期（随机小基穷举）
+  PASS validHNF 拒绝 b>=d
+  PASS validHNF 拒绝 c>=f
+  PASS validHNF 拒绝 e>=f
+  PASS validHNF 拒绝 a=0
+  PASS validHNF 拒绝 nonzero lower-left
+  PASS validHNF 拒绝 negative b
+  PASS validHNF 拒绝 non-integer
+  PASS validHNF 接受 [[2,1,1],[0,3,2],[0,0,4]]
+  PASS basisDet=24
+  PASS HNF 代表元/陪集/轴周期性质（1512 次点测试）
+[self-test] 非法证书被拒绝
+  PASS 非法 HNF (b>=d) 被拒绝
+  PASS det 字段与 a*d*f 不符被拒绝
+  PASS orientation 与 cells 不符被拒绝
+  PASS 周期盒证书折叠后重叠被拒绝
+  PASS 非对角正 HNF 密铺证书被接受
+[self-test] OK (0 failures)

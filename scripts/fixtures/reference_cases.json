@@ -1,0 +1,4449 @@
+{
+  "generator": "scripts/reference_verify.py",
+  "version": 1,
+  "generatedAt": "2026-12-15T10:54:45Z",
+  "presetsFile": "shared/presets.json",
+  "presetsSha256": "555d4647b4360c00c14a9115be7378711ebbbd5f3d31999e5943a692ffb631f2",
+  "method": {
+    "canonical": "独立实现 24/48 有符号置换矩阵；规范化、去重、字典序排序；freeId/oneSidedId 取最小 idString；chiral=(oneSidedId!=freeId)。",
+    "hnf": "枚举 a*d*f=D、0<=b<d、0<=c<f、0<=e<f 的全部 HNF；数量 Σ d·f²。",
+    "latticeTiling": "det=n 的全部 HNF；按正确顺序约化定义 reduce(x,y,z)：先用 row1 化 x，再用 row2 化 y，最后 row3 化 z；A 的像两两不同即密铺。",
+    "latticePacking": "从 D=n 起递增枚举全部指数 D 的 HNF，首个存在单射的 D 为最小行列式 D0；密度 n/D0。maxDet 默认 max(48,min(192,6n))。",
+    "finite": "独立记忆化 MRV 回溯：状态 (未决格位掩码, 已用数量元组)；对选定未决格分支‘留空’或‘用包含它的放置覆盖’；最少数量可行剪枝；不使用对称性破除。",
+    "periodic": "独立精确覆盖（MRV + 失败状态记忆）判定给定小周期盒内是否存在完全覆盖。"
+  },
+  "hnfCounts": {
+    "1": 1,
+    "2": 7,
+    "3": 13,
+    "4": 35,
+    "5": 31,
+    "7": 57,
+    "8": 155,
+    "10": 217,
+    "11": 133,
+    "12": 455
+  },
+  "canonical": [
+    {
+      "id": "single",
+      "name": "单立方",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": {
+        "id": "single",
+        "name": "单立方",
+        "valid": true,
+        "volume": 1,
+        "bbox": [
+          1,
+          1,
+          1
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "freeId": "0,0,0",
+        "oneSidedId": "0,0,0",
+        "chiral": false,
+        "adjacencies": 0,
+        "surfaceFaces": 6,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 1,
+          "full": 1
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "domino",
+      "name": "双联骨牌",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "expected": {
+        "id": "domino",
+        "name": "双联骨牌",
+        "valid": true,
+        "volume": 2,
+        "bbox": [
+          2,
+          1,
+          1
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1",
+        "oneSidedId": "0,0,0;0,0,1",
+        "chiral": false,
+        "adjacencies": 1,
+        "surfaceFaces": 10,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 3,
+          "full": 3
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "bar4",
+      "name": "四联长条",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "expected": {
+        "id": "bar4",
+        "name": "四联长条",
+        "valid": true,
+        "volume": 4,
+        "bbox": [
+          4,
+          1,
+          1
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,0,2;0,0,3",
+        "oneSidedId": "0,0,0;0,0,1;0,0,2;0,0,3",
+        "chiral": false,
+        "adjacencies": 3,
+        "surfaceFaces": 18,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 3,
+          "full": 3
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "l-tromino",
+      "name": "L 三联",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "expected": {
+        "id": "l-tromino",
+        "name": "L 三联",
+        "valid": true,
+        "volume": 3,
+        "bbox": [
+          2,
+          2,
+          1
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,1,0",
+        "oneSidedId": "0,0,0;0,0,1;0,1,0",
+        "chiral": false,
+        "adjacencies": 2,
+        "surfaceFaces": 14,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 12,
+          "full": 12
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "square4",
+      "name": "方片四联",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "expected": {
+        "id": "square4",
+        "name": "方片四联",
+        "valid": true,
+        "volume": 4,
+        "bbox": [
+          2,
+          2,
+          1
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,1,0;0,1,1",
+        "oneSidedId": "0,0,0;0,0,1;0,1,0;0,1,1",
+        "chiral": false,
+        "adjacencies": 4,
+        "surfaceFaces": 16,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 3,
+          "full": 3
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "t-tetromino",
+      "name": "T 四联",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "expected": {
+        "id": "t-tetromino",
+        "name": "T 四联",
+        "valid": true,
+        "volume": 4,
+        "bbox": [
+          3,
+          2,
+          1
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,0,2;0,1,1",
+        "oneSidedId": "0,0,0;0,0,1;0,0,2;0,1,1",
+        "chiral": false,
+        "adjacencies": 3,
+        "surfaceFaces": 18,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 12,
+          "full": 12
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "cross7",
+      "name": "三维十字",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "expected": {
+        "id": "cross7",
+        "name": "三维十字",
+        "valid": true,
+        "volume": 7,
+        "bbox": [
+          3,
+          3,
+          3
+        ],
+        "normalized": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ],
+        "freeId": "0,1,1;1,0,1;1,1,0;1,1,1;1,1,2;1,2,1;2,1,1",
+        "oneSidedId": "0,1,1;1,0,1;1,1,0;1,1,1;1,1,2;1,2,1;2,1,1",
+        "chiral": false,
+        "adjacencies": 6,
+        "surfaceFaces": 30,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 1,
+          "full": 1
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "corner7",
+      "name": "缺角立方",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "id": "corner7",
+        "name": "缺角立方",
+        "valid": true,
+        "volume": 7,
+        "bbox": [
+          2,
+          2,
+          2
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,1,0;0,1,1;1,0,0;1,0,1;1,1,0",
+        "oneSidedId": "0,0,0;0,0,1;0,1,0;0,1,1;1,0,0;1,0,1;1,1,0",
+        "chiral": false,
+        "adjacencies": 9,
+        "surfaceFaces": 24,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 8,
+          "full": 8
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "chiral7",
+      "name": "手性折翼",
+      "cubes": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          3,
+          1
+        ]
+      ],
+      "expected": {
+        "id": "chiral7",
+        "name": "手性折翼",
+        "valid": true,
+        "volume": 7,
+        "bbox": [
+          5,
+          2,
+          2
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            1,
+            1
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,0,2;0,0,3;0,1,1;1,0,3;1,0,4",
+        "oneSidedId": "0,0,0;0,0,1;0,0,2;0,0,3;0,1,3;0,1,4;1,0,1",
+        "chiral": true,
+        "adjacencies": 6,
+        "surfaceFaces": 30,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 24,
+          "full": 48
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "cube8",
+      "name": "2×2×2 立方",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "id": "cube8",
+        "name": "2×2×2 立方",
+        "valid": true,
+        "volume": 8,
+        "bbox": [
+          2,
+          2,
+          2
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,1,0;0,1,1;1,0,0;1,0,1;1,1,0;1,1,1",
+        "oneSidedId": "0,0,0;0,0,1;0,1,0;0,1,1;1,0,0;1,0,1;1,1,0;1,1,1",
+        "chiral": false,
+        "adjacencies": 12,
+        "surfaceFaces": 24,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 1,
+          "full": 1
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "p-prism10",
+      "name": "P 五连方柱",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "expected": {
+        "id": "p-prism10",
+        "name": "P 五连方柱",
+        "valid": true,
+        "volume": 10,
+        "bbox": [
+          2,
+          3,
+          2
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,0,2;0,1,0;0,1,1;0,1,2;1,0,0;1,0,1;1,1,0;1,1,1",
+        "oneSidedId": "0,0,0;0,0,1;0,0,2;0,1,0;0,1,1;0,1,2;1,0,0;1,0,1;1,1,0;1,1,1",
+        "chiral": false,
+        "adjacencies": 15,
+        "surfaceFaces": 30,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 24,
+          "full": 24
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "u-prism10",
+      "name": "U 五连方柱",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "id": "u-prism10",
+        "name": "U 五连方柱",
+        "valid": true,
+        "volume": 10,
+        "bbox": [
+          3,
+          2,
+          2
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,0,2;0,1,0;0,1,1;0,1,2;1,0,0;1,0,2;1,1,0;1,1,2",
+        "oneSidedId": "0,0,0;0,0,1;0,0,2;0,1,0;0,1,1;0,1,2;1,0,0;1,0,2;1,1,0;1,1,2",
+        "chiral": false,
+        "adjacencies": 13,
+        "surfaceFaces": 34,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 12,
+          "full": 12
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "zigzag10",
+      "name": "回折阶梯",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": {
+        "id": "zigzag10",
+        "name": "回折阶梯",
+        "valid": true,
+        "volume": 10,
+        "bbox": [
+          4,
+          3,
+          3
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            0
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            3,
+            2,
+            2
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,0,2;0,0,3;0,1,0;0,2,0;1,2,0;2,2,0;2,2,1;2,2,2",
+        "oneSidedId": "0,0,0;0,0,1;0,0,2;0,0,3;0,1,0;0,2,0;1,2,0;2,2,0;2,2,1;2,2,2",
+        "chiral": false,
+        "adjacencies": 9,
+        "surfaceFaces": 42,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 24,
+          "full": 48
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "notched11",
+      "name": "缺角 2×2×3",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": {
+        "id": "notched11",
+        "name": "缺角 2×2×3",
+        "valid": true,
+        "volume": 11,
+        "bbox": [
+          2,
+          2,
+          3
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,0,2;0,1,0;0,1,1;0,1,2;1,0,0;1,0,1;1,0,2;1,1,0;1,1,1",
+        "oneSidedId": "0,0,0;0,0,1;0,0,2;0,1,0;0,1,1;0,1,2;1,0,0;1,0,1;1,0,2;1,1,0;1,1,1",
+        "chiral": false,
+        "adjacencies": 17,
+        "surfaceFaces": 32,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 24,
+          "full": 24
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "longarm11",
+      "name": "长臂十字",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "expected": {
+        "id": "longarm11",
+        "name": "长臂十字",
+        "valid": true,
+        "volume": 11,
+        "bbox": [
+          6,
+          5,
+          2
+        ],
+        "normalized": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            2,
+            4,
+            0
+          ],
+          [
+            3,
+            2,
+            0
+          ],
+          [
+            4,
+            2,
+            0
+          ],
+          [
+            5,
+            2,
+            0
+          ]
+        ],
+        "freeId": "0,0,2;0,1,2;0,2,0;0,2,1;0,2,2;0,2,3;0,2,4;0,2,5;0,3,2;0,4,2;1,2,2",
+        "oneSidedId": "0,0,2;0,1,2;0,2,0;0,2,1;0,2,2;0,2,3;0,2,4;0,2,5;0,3,2;0,4,2;1,2,2",
+        "chiral": false,
+        "adjacencies": 10,
+        "surfaceFaces": 46,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 24,
+          "full": 24
+        }
+      },
+      "method": "canonical_stats"
+    },
+    {
+      "id": "tower12",
+      "name": "3×2×2 塔块",
+      "cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "id": "tower12",
+        "name": "3×2×2 塔块",
+        "valid": true,
+        "volume": 12,
+        "bbox": [
+          3,
+          2,
+          2
+        ],
+        "normalized": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ],
+        "freeId": "0,0,0;0,0,1;0,0,2;0,1,0;0,1,1;0,1,2;1,0,0;1,0,1;1,0,2;1,1,0;1,1,1;1,1,2",
+        "oneSidedId": "0,0,0;0,0,1;0,0,2;0,1,0;0,1,1;0,1,2;1,0,0;1,0,1;1,0,2;1,1,0;1,1,1;1,1,2",
+        "chiral": false,
+        "adjacencies": 20,
+        "surfaceFaces": 32,
+        "orientationCounts": {
+          "translations": 1,
+          "rotations": 3,
+          "full": 3
+        }
+      },
+      "method": "canonical_stats"
+    }
+  ],
+  "lattice": [
+    {
+      "id": "single",
+      "n": 1,
+      "maxDet": 48,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 1,
+        "tilingTested": 1,
+        "tilingTotal": 1,
+        "tilingMinPeriodBox": [
+          1,
+          1,
+          1
+        ],
+        "tilingPeriodBoxes": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "packingMinDet": 1,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          1,
+          1,
+          1
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "domino",
+      "n": 2,
+      "maxDet": 48,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 4,
+        "tilingTested": 7,
+        "tilingTotal": 7,
+        "tilingMinPeriodBox": [
+          2,
+          1,
+          1
+        ],
+        "tilingPeriodBoxes": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "packingMinDet": 2,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          2,
+          1,
+          1
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "bar4",
+      "n": 4,
+      "maxDet": 48,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 16,
+        "tilingTested": 35,
+        "tilingTotal": 35,
+        "tilingMinPeriodBox": [
+          4,
+          1,
+          1
+        ],
+        "tilingPeriodBoxes": [
+          [
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            1,
+            2
+          ],
+          [
+            4,
+            1,
+            4
+          ],
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            4,
+            2,
+            2
+          ],
+          [
+            4,
+            2,
+            4
+          ],
+          [
+            4,
+            4,
+            1
+          ],
+          [
+            4,
+            4,
+            2
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "packingMinDet": 4,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          4,
+          1,
+          1
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "l-tromino",
+      "n": 3,
+      "maxDet": 48,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 3,
+        "tilingTested": 13,
+        "tilingTotal": 13,
+        "tilingMinPeriodBox": [
+          3,
+          3,
+          1
+        ],
+        "tilingPeriodBoxes": [
+          [
+            3,
+            3,
+            1
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "packingMinDet": 3,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          3,
+          3,
+          1
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "square4",
+      "n": 4,
+      "maxDet": 48,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 12,
+        "tilingTested": 35,
+        "tilingTotal": 35,
+        "tilingMinPeriodBox": [
+          2,
+          2,
+          1
+        ],
+        "tilingPeriodBoxes": [
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            4,
+            1
+          ],
+          [
+            2,
+            4,
+            2
+          ],
+          [
+            2,
+            4,
+            4
+          ],
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            4,
+            2,
+            2
+          ],
+          [
+            4,
+            2,
+            4
+          ]
+        ],
+        "packingMinDet": 4,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          2,
+          2,
+          1
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "t-tetromino",
+      "n": 4,
+      "maxDet": 48,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 4,
+        "tilingTested": 35,
+        "tilingTotal": 35,
+        "tilingMinPeriodBox": [
+          4,
+          2,
+          1
+        ],
+        "tilingPeriodBoxes": [
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            4,
+            2,
+            2
+          ],
+          [
+            4,
+            2,
+            4
+          ]
+        ],
+        "packingMinDet": 4,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          4,
+          2,
+          1
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "cross7",
+      "n": 7,
+      "maxDet": 48,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 8,
+        "tilingTested": 57,
+        "tilingTotal": 57,
+        "tilingMinPeriodBox": [
+          7,
+          7,
+          7
+        ],
+        "tilingPeriodBoxes": [
+          [
+            7,
+            7,
+            7
+          ]
+        ],
+        "packingMinDet": 7,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          7,
+          7,
+          7
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "corner7",
+      "n": 7,
+      "maxDet": 48,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 2,
+        "tilingTested": 57,
+        "tilingTotal": 57,
+        "tilingMinPeriodBox": [
+          7,
+          7,
+          7
+        ],
+        "tilingPeriodBoxes": [
+          [
+            7,
+            7,
+            7
+          ]
+        ],
+        "packingMinDet": 7,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          7,
+          7,
+          7
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "chiral7",
+      "n": 7,
+      "maxDet": 48,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 2,
+        "tilingTested": 57,
+        "tilingTotal": 57,
+        "tilingMinPeriodBox": [
+          7,
+          7,
+          7
+        ],
+        "tilingPeriodBoxes": [
+          [
+            7,
+            7,
+            7
+          ]
+        ],
+        "packingMinDet": 7,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          7,
+          7,
+          7
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "cube8",
+      "n": 8,
+      "maxDet": 48,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 25,
+        "tilingTested": 155,
+        "tilingTotal": 155,
+        "tilingMinPeriodBox": [
+          2,
+          2,
+          2
+        ],
+        "tilingPeriodBoxes": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            4
+          ],
+          [
+            2,
+            4,
+            2
+          ],
+          [
+            2,
+            4,
+            4
+          ],
+          [
+            2,
+            4,
+            8
+          ],
+          [
+            2,
+            8,
+            4
+          ],
+          [
+            4,
+            2,
+            2
+          ],
+          [
+            4,
+            2,
+            4
+          ],
+          [
+            4,
+            2,
+            8
+          ],
+          [
+            4,
+            4,
+            2
+          ],
+          [
+            4,
+            8,
+            2
+          ],
+          [
+            8,
+            2,
+            4
+          ],
+          [
+            8,
+            4,
+            2
+          ]
+        ],
+        "packingMinDet": 8,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          2,
+          2,
+          2
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "p-prism10",
+      "n": 10,
+      "maxDet": 60,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 8,
+        "tilingTested": 217,
+        "tilingTotal": 217,
+        "tilingMinPeriodBox": [
+          5,
+          5,
+          2
+        ],
+        "tilingPeriodBoxes": [
+          [
+            5,
+            5,
+            2
+          ],
+          [
+            5,
+            5,
+            10
+          ],
+          [
+            5,
+            10,
+            2
+          ],
+          [
+            10,
+            5,
+            2
+          ],
+          [
+            10,
+            10,
+            2
+          ]
+        ],
+        "packingMinDet": 10,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          5,
+          5,
+          2
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "u-prism10",
+      "n": 10,
+      "maxDet": 60,
+      "expected": {
+        "tilingFound": false,
+        "tilingBaseCount": 0,
+        "tilingTested": 217,
+        "tilingTotal": 217,
+        "tilingMinPeriodBox": null,
+        "tilingPeriodBoxes": [],
+        "packingMinDet": 12,
+        "packingDensityPct": 83.333333,
+        "packingMinPeriodBox": [
+          3,
+          2,
+          2
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "zigzag10",
+      "n": 10,
+      "maxDet": 60,
+      "expected": {
+        "tilingFound": false,
+        "tilingBaseCount": 0,
+        "tilingTested": 217,
+        "tilingTotal": 217,
+        "tilingMinPeriodBox": null,
+        "tilingPeriodBoxes": [],
+        "packingMinDet": 12,
+        "packingDensityPct": 83.333333,
+        "packingMinPeriodBox": [
+          12,
+          12,
+          4
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "notched11",
+      "n": 11,
+      "maxDet": 66,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 2,
+        "tilingTested": 133,
+        "tilingTotal": 133,
+        "tilingMinPeriodBox": [
+          11,
+          11,
+          11
+        ],
+        "tilingPeriodBoxes": [
+          [
+            11,
+            11,
+            11
+          ]
+        ],
+        "packingMinDet": 11,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          11,
+          11,
+          11
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "longarm11",
+      "n": 11,
+      "maxDet": 66,
+      "expected": {
+        "tilingFound": false,
+        "tilingBaseCount": 0,
+        "tilingTested": 133,
+        "tilingTotal": 133,
+        "tilingMinPeriodBox": null,
+        "tilingPeriodBoxes": [],
+        "packingMinDet": 13,
+        "packingDensityPct": 84.615385,
+        "packingMinPeriodBox": [
+          13,
+          13,
+          13
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    },
+    {
+      "id": "tower12",
+      "n": 12,
+      "maxDet": 72,
+      "expected": {
+        "tilingFound": true,
+        "tilingBaseCount": 44,
+        "tilingTested": 455,
+        "tilingTotal": 455,
+        "tilingMinPeriodBox": [
+          3,
+          2,
+          2
+        ],
+        "tilingPeriodBoxes": [
+          [
+            3,
+            2,
+            2
+          ],
+          [
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            3,
+            2,
+            12
+          ],
+          [
+            3,
+            4,
+            2
+          ],
+          [
+            3,
+            4,
+            6
+          ],
+          [
+            3,
+            6,
+            2
+          ],
+          [
+            3,
+            6,
+            4
+          ],
+          [
+            3,
+            6,
+            6
+          ],
+          [
+            3,
+            6,
+            12
+          ],
+          [
+            3,
+            12,
+            2
+          ],
+          [
+            3,
+            12,
+            6
+          ],
+          [
+            6,
+            2,
+            2
+          ],
+          [
+            6,
+            2,
+            4
+          ],
+          [
+            6,
+            2,
+            6
+          ],
+          [
+            6,
+            2,
+            12
+          ],
+          [
+            6,
+            4,
+            2
+          ],
+          [
+            6,
+            6,
+            2
+          ],
+          [
+            6,
+            12,
+            2
+          ],
+          [
+            12,
+            2,
+            4
+          ],
+          [
+            12,
+            4,
+            2
+          ]
+        ],
+        "packingMinDet": 12,
+        "packingDensityPct": 100.0,
+        "packingMinPeriodBox": [
+          3,
+          2,
+          2
+        ],
+        "packingFound": true
+      },
+      "method": "lattice_tiling_search + lattice_packing_search"
+    }
+  ],
+  "finite": [
+    {
+      "id": "f-2x2x2-single-tiling",
+      "box": [
+        2,
+        2,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "single",
+          "id": "single",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 8,
+        "tilingPossible": true,
+        "countsExample": [
+          8
+        ],
+        "boxCells": 8
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=45, placements=8"
+    },
+    {
+      "id": "f-2x2x2-single-maxcov",
+      "box": [
+        2,
+        2,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "single",
+          "id": "single",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 8,
+        "tilingPossible": true,
+        "countsExample": [
+          8
+        ],
+        "boxCells": 8
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=45, placements=8"
+    },
+    {
+      "id": "f-3x3x3-domino-tiling",
+      "box": [
+        3,
+        3,
+        3
+      ],
+      "tiles": [
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 26,
+        "tilingPossible": false,
+        "countsExample": [
+          13
+        ],
+        "boxCells": 27
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=32802, placements=54"
+    },
+    {
+      "id": "f-3x3x3-domino-maxcov",
+      "box": [
+        3,
+        3,
+        3
+      ],
+      "tiles": [
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 26,
+        "tilingPossible": false,
+        "countsExample": [
+          13
+        ],
+        "boxCells": 27
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=32802, placements=54"
+    },
+    {
+      "id": "f-3x3x3-domino-maxcov-translations",
+      "box": [
+        3,
+        3,
+        3
+      ],
+      "tiles": [
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "translations",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 18,
+        "tilingPossible": false,
+        "countsExample": [
+          9
+        ],
+        "boxCells": 27
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=154, placements=18"
+    },
+    {
+      "id": "f-2x2x2-ltromino-maxcov",
+      "box": [
+        2,
+        2,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "l-tromino",
+          "id": "l-tromino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 6,
+        "tilingPossible": false,
+        "countsExample": [
+          2
+        ],
+        "boxCells": 8
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=56, placements=24"
+    },
+    {
+      "id": "f-3x3x2-ttetromino-tiling",
+      "box": [
+        3,
+        3,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "t-tetromino",
+          "id": "t-tetromino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 16,
+        "tilingPossible": false,
+        "countsExample": [
+          4
+        ],
+        "boxCells": 18
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=381, placements=28"
+    },
+    {
+      "id": "f-3x3x2-ttetromino-maxcov",
+      "box": [
+        3,
+        3,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "t-tetromino",
+          "id": "t-tetromino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 16,
+        "tilingPossible": false,
+        "countsExample": [
+          4
+        ],
+        "boxCells": 18
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=381, placements=28"
+    },
+    {
+      "id": "f-2x2x2-single-domino-min11",
+      "box": [
+        2,
+        2,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "single",
+          "id": "single",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        1,
+        1
+      ],
+      "maxCounts": [
+        null,
+        null
+      ],
+      "requireAllTypes": true,
+      "expected": {
+        "maxCovered": 8,
+        "tilingPossible": true,
+        "countsExample": [
+          6,
+          1
+        ],
+        "boxCells": 8
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=174, placements=20"
+    },
+    {
+      "id": "f-2x2x2-single-domino-max22",
+      "box": [
+        2,
+        2,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "single",
+          "id": "single",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0,
+        0
+      ],
+      "maxCounts": [
+        2,
+        2
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 6,
+        "tilingPossible": false,
+        "countsExample": [
+          2,
+          2
+        ],
+        "boxCells": 8
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=123, placements=20"
+    },
+    {
+      "id": "f-3x3x2-single-domino-ltromino-min111",
+      "box": [
+        3,
+        3,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "single",
+          "id": "single",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "presetId": "l-tromino",
+          "id": "l-tromino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        1,
+        1,
+        1
+      ],
+      "maxCounts": [
+        null,
+        null,
+        null
+      ],
+      "requireAllTypes": true,
+      "expected": {
+        "maxCovered": 18,
+        "tilingPossible": true,
+        "countsExample": [
+          13,
+          1,
+          1
+        ],
+        "boxCells": 18
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=37313, placements=131"
+    },
+    {
+      "id": "f-3x3x2-single-domino-ltromino-maxdom1",
+      "box": [
+        3,
+        3,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "single",
+          "id": "single",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "presetId": "l-tromino",
+          "id": "l-tromino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        1,
+        1,
+        1
+      ],
+      "maxCounts": [
+        null,
+        1,
+        null
+      ],
+      "requireAllTypes": true,
+      "expected": {
+        "maxCovered": 18,
+        "tilingPossible": true,
+        "countsExample": [
+          13,
+          1,
+          1
+        ],
+        "boxCells": 18
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=16327, placements=131"
+    },
+    {
+      "id": "f-3x3x2-single-domino-min11",
+      "box": [
+        3,
+        3,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "single",
+          "id": "single",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        1,
+        1
+      ],
+      "maxCounts": [
+        null,
+        null
+      ],
+      "requireAllTypes": true,
+      "expected": {
+        "maxCovered": 18,
+        "tilingPossible": true,
+        "countsExample": [
+          16,
+          1
+        ],
+        "boxCells": 18
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=9111, placements=51"
+    },
+    {
+      "id": "f-1x1x1-domino-maxcov",
+      "box": [
+        1,
+        1,
+        1
+      ],
+      "tiles": [
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 0,
+        "tilingPossible": false,
+        "countsExample": [
+          0
+        ],
+        "boxCells": 1
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=2, placements=0"
+    },
+    {
+      "id": "f-2x3x2-chiral7-maxcov",
+      "box": [
+        2,
+        3,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "chiral7",
+          "id": "chiral7",
+          "cubes": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              3,
+              3,
+              1
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 0,
+        "tilingPossible": false,
+        "countsExample": [
+          0
+        ],
+        "boxCells": 12
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=13, placements=0"
+    },
+    {
+      "id": "f-2x2x2-domino-tiling",
+      "box": [
+        2,
+        2,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 8,
+        "tilingPossible": true,
+        "countsExample": [
+          4
+        ],
+        "boxCells": 8
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=61, placements=12"
+    },
+    {
+      "id": "f-3x3x2-ltromino-maxcov",
+      "box": [
+        3,
+        3,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "l-tromino",
+          "id": "l-tromino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 18,
+        "tilingPossible": true,
+        "countsExample": [
+          6
+        ],
+        "boxCells": 18
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=1766, placements=80"
+    },
+    {
+      "id": "f-3x3x2-single-domino-tiling",
+      "box": [
+        3,
+        3,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "single",
+          "id": "single",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        1,
+        1
+      ],
+      "maxCounts": [
+        null,
+        null
+      ],
+      "requireAllTypes": true,
+      "expected": {
+        "maxCovered": 18,
+        "tilingPossible": true,
+        "countsExample": [
+          16,
+          1
+        ],
+        "boxCells": 18
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=9111, placements=51"
+    },
+    {
+      "id": "f-3x3x2-single-domino-requireall",
+      "box": [
+        3,
+        3,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "single",
+          "id": "single",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0,
+        0
+      ],
+      "maxCounts": [
+        null,
+        null
+      ],
+      "requireAllTypes": true,
+      "expected": {
+        "maxCovered": 18,
+        "tilingPossible": true,
+        "countsExample": [
+          18,
+          0
+        ],
+        "boxCells": 18
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=9131, placements=51"
+    },
+    {
+      "id": "f-3x3x3-ltromino-maxcov",
+      "box": [
+        3,
+        3,
+        3
+      ],
+      "tiles": [
+        {
+          "presetId": "l-tromino",
+          "id": "l-tromino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 27,
+        "tilingPossible": true,
+        "countsExample": [
+          9
+        ],
+        "boxCells": 27
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=67700, placements=144"
+    },
+    {
+      "id": "f-2x2x2-ttetromino-maxcov",
+      "box": [
+        2,
+        2,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "t-tetromino",
+          "id": "t-tetromino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 0,
+        "tilingPossible": false,
+        "countsExample": [
+          0
+        ],
+        "boxCells": 8
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=9, placements=0"
+    },
+    {
+      "id": "f-3x3x2-square4-maxcov",
+      "box": [
+        3,
+        3,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "square4",
+          "id": "square4",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 16,
+        "tilingPossible": false,
+        "countsExample": [
+          4
+        ],
+        "boxCells": 18
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=265, placements=20"
+    },
+    {
+      "id": "f-2x3x2-corner7-maxcov",
+      "box": [
+        2,
+        3,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "corner7",
+          "id": "corner7",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": 7,
+        "tilingPossible": false,
+        "countsExample": [
+          1
+        ],
+        "boxCells": 12
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking); states=39, placements=16"
+    },
+    {
+      "id": "f-5x5x5-notched11-tiling",
+      "box": [
+        5,
+        5,
+        5
+      ],
+      "tiles": [
+        {
+          "presetId": "notched11",
+          "id": "notched11",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": null,
+        "tilingPossible": false,
+        "countsExample": null,
+        "boxCells": 125,
+        "volumeOnly": true,
+        "tilingImpossibleReason": "盒体积 125 无法由骨牌体积 [11] 在数量约束 ([0,∞]) 下组合得到"
+      },
+      "method": "volume semigroup necessary condition (no search) — 严格否定，不依赖搜索"
+    },
+    {
+      "id": "f-5x5x5-zigzag10-tiling",
+      "box": [
+        5,
+        5,
+        5
+      ],
+      "tiles": [
+        {
+          "presetId": "zigzag10",
+          "id": "zigzag10",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ],
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              2
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": null,
+        "tilingPossible": false,
+        "countsExample": null,
+        "boxCells": 125,
+        "volumeOnly": true,
+        "tilingImpossibleReason": "盒体积 125 无法由骨牌体积 [10] 在数量约束 ([0,∞]) 下组合得到"
+      },
+      "method": "volume semigroup necessary condition (no search) — 严格否定，不依赖搜索"
+    },
+    {
+      "id": "f-4x4x4-corner7-tiling",
+      "box": [
+        4,
+        4,
+        4
+      ],
+      "tiles": [
+        {
+          "presetId": "corner7",
+          "id": "corner7",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        0
+      ],
+      "maxCounts": [
+        null
+      ],
+      "requireAllTypes": false,
+      "expected": {
+        "maxCovered": null,
+        "tilingPossible": false,
+        "countsExample": null,
+        "boxCells": 64,
+        "volumeOnly": true,
+        "tilingImpossibleReason": "盒体积 64 无法由骨牌体积 [7] 在数量约束 ([0,∞]) 下组合得到"
+      },
+      "method": "volume semigroup necessary condition (no search) — 严格否定，不依赖搜索"
+    },
+    {
+      "id": "f-shifted-2x2x2-single-domino-min11",
+      "box": [
+        2,
+        2,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "single",
+          "id": "single",
+          "cubes": [
+            [
+              -5,
+              3,
+              -7
+            ]
+          ]
+        },
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              9,
+              -2,
+              4
+            ],
+            [
+              10,
+              -2,
+              4
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "minCounts": [
+        1,
+        1
+      ],
+      "maxCounts": [
+        null,
+        null
+      ],
+      "requireAllTypes": true,
+      "expected": {
+        "maxCovered": 8,
+        "tilingPossible": true,
+        "countsExample": [
+          6,
+          1
+        ],
+        "boxCells": 8,
+        "shiftedInput": true
+      },
+      "method": "solve_finite_reference (memoized MRV backtracking)；输入坐标为负/平移，验证规范化"
+    }
+  ],
+  "periodic": [
+    {
+      "id": "p-cube8-2x2x2",
+      "box": [
+        2,
+        2,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "cube8",
+          "id": "cube8",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "requireAllTypes": false,
+      "expected": {
+        "tiling": true,
+        "pieceCount": 1,
+        "counts": [
+          1
+        ],
+        "boxCells": 8
+      },
+      "method": "solve_periodic_tiling_reference; placements=1"
+    },
+    {
+      "id": "p-pprism10-2x5x2",
+      "box": [
+        2,
+        5,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "p-prism10",
+          "id": "p-prism10",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "requireAllTypes": false,
+      "expected": {
+        "tiling": true,
+        "pieceCount": 2,
+        "counts": [
+          2
+        ],
+        "boxCells": 20
+      },
+      "method": "solve_periodic_tiling_reference; placements=40"
+    },
+    {
+      "id": "p-pprism10-2x5x2-rotations",
+      "box": [
+        2,
+        5,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "p-prism10",
+          "id": "p-prism10",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "symmetry": "rotations",
+      "requireAllTypes": false,
+      "expected": {
+        "tiling": true,
+        "pieceCount": 2,
+        "counts": [
+          2
+        ],
+        "boxCells": 20
+      },
+      "method": "solve_periodic_tiling_reference; placements=40"
+    },
+    {
+      "id": "p-pprism10-2x5x2-translations",
+      "box": [
+        2,
+        5,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "p-prism10",
+          "id": "p-prism10",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "symmetry": "translations",
+      "requireAllTypes": false,
+      "expected": {
+        "tiling": false,
+        "pieceCount": 0,
+        "counts": null,
+        "boxCells": 20
+      },
+      "method": "solve_periodic_tiling_reference; placements=10"
+    },
+    {
+      "id": "p-pprism10-5x5x2",
+      "box": [
+        5,
+        5,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "p-prism10",
+          "id": "p-prism10",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "requireAllTypes": false,
+      "expected": {
+        "tiling": true,
+        "pieceCount": 5,
+        "counts": [
+          5
+        ],
+        "boxCells": 50
+      },
+      "method": "solve_periodic_tiling_reference; placements=400"
+    },
+    {
+      "id": "p-ltromino-2x2x2",
+      "box": [
+        2,
+        2,
+        2
+      ],
+      "tiles": [
+        {
+          "presetId": "l-tromino",
+          "id": "l-tromino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "requireAllTypes": false,
+      "expected": {
+        "tiling": false,
+        "pieceCount": 0,
+        "counts": null,
+        "boxCells": 8
+      },
+      "method": "solve_periodic_tiling_reference; placements=24"
+    },
+    {
+      "id": "p-square4-2x2x1",
+      "box": [
+        2,
+        2,
+        1
+      ],
+      "tiles": [
+        {
+          "presetId": "square4",
+          "id": "square4",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "requireAllTypes": false,
+      "expected": {
+        "tiling": true,
+        "pieceCount": 1,
+        "counts": [
+          1
+        ],
+        "boxCells": 4
+      },
+      "method": "solve_periodic_tiling_reference; placements=1"
+    },
+    {
+      "id": "p-domino-1x2x1",
+      "box": [
+        1,
+        2,
+        1
+      ],
+      "tiles": [
+        {
+          "presetId": "domino",
+          "id": "domino",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "requireAllTypes": false,
+      "expected": {
+        "tiling": true,
+        "pieceCount": 1,
+        "counts": [
+          1
+        ],
+        "boxCells": 2
+      },
+      "method": "solve_periodic_tiling_reference; placements=1"
+    },
+    {
+      "id": "p-single-1x1x1",
+      "box": [
+        1,
+        1,
+        1
+      ],
+      "tiles": [
+        {
+          "presetId": "single",
+          "id": "single",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "symmetry": "full",
+      "requireAllTypes": false,
+      "expected": {
+        "tiling": true,
+        "pieceCount": 1,
+        "counts": [
+          1
+        ],
+        "boxCells": 1
+      },
+      "method": "solve_periodic_tiling_reference; placements=1"
+    }
+  ],
+  "computeSeconds": 0.681
+}

@@ -1,0 +1,1054 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-15T10:52:39.162Z",
+  "totalMs": 22307,
+  "env": {
+    "date": "2026-12-15T10:52:16.854Z",
+    "hostname": "macbook-pro.local",
+    "platform": "darwin 27.2.0 arm64",
+    "cpu": "Apple M5",
+    "cores": 10,
+    "totalMemGB": 16,
+    "node": "v24.15.0",
+    "engine": {
+      "path": "engine/bin/polycube-engine",
+      "sizeBytes": 846064,
+      "mtime": "2026-12-15T10:43:31.824Z",
+      "sha256": "3f8c3110f2239eac422b82c17dbe8f66f434974bb53af73e5da7a1857aba7b0b"
+    },
+    "profile": "standard",
+    "command": "node scripts/benchmark.mjs --only inf-notched11-full-heuristic-5000,inf-longarm11-full-heuristic-5000,inf-zigzag10-full-heuristic-3000"
+  },
+  "runs": [
+    {
+      "id": "inf-notched11-full-heuristic-5000-t8",
+      "kind": "infinite",
+      "label": "inf-notched11-full-heuristic-5000-t8",
+      "group": "线程对比",
+      "tiles": [
+        "notched11"
+      ],
+      "symmetry": "full",
+      "strategy": "heuristic",
+      "objective": null,
+      "box": null,
+      "timeMs": 5000,
+      "threads": 8,
+      "wallMs": 4762,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "parseErrors": 0,
+      "stderrTail": "",
+      "progressEvents": 5,
+      "traceEvents": 3,
+      "status": "ok",
+      "resultElapsedMs": 4759,
+      "verdict": {
+        "code": "no_tiling_found",
+        "title": "未发现完全密铺（预算内未穷尽）",
+        "proven": false,
+        "tone": "neutral"
+      },
+      "density": {
+        "percent": 91.6667,
+        "coveredCells": 363,
+        "periodCells": 396,
+        "fraction": "363/396",
+        "optimality": "best-found",
+        "method": "heuristic",
+        "certificateKind": "box-periodic",
+        "period": [
+          6,
+          6,
+          11
+        ],
+        "counts": [
+          33
+        ]
+      },
+      "tiling": {
+        "found": false,
+        "method": null,
+        "period": null,
+        "copies": 0,
+        "counts": [
+          0
+        ],
+        "certificateKind": null
+      },
+      "latticeTiling": {
+        "applicable": false,
+        "found": false,
+        "provenNoLatticeTiling": false,
+        "tested": 0,
+        "total": 0,
+        "periodBox": null,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "latticePacking": {
+        "applicable": false,
+        "found": false,
+        "provenOptimal": false,
+        "det": null,
+        "densityPct": 0,
+        "searchMaxDet": 66,
+        "periodBox": null,
+        "tested": 0,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "proof": {
+        "tilingStatus": "not-attempted",
+        "periodicSearch": {
+          "attempted": false,
+          "completed": false,
+          "timedOut": false,
+          "boxesTested": 0,
+          "boxesTotal": 0,
+          "boxesCompleted": 0,
+          "maxVolume": 512
+        },
+        "latticeTilingExhausted": false,
+        "latticePackingOptimal": false,
+        "densityIsGlobalOptimum": false,
+        "exhaustive": null,
+        "optimal": null,
+        "timedOut": null,
+        "lowerBound": null,
+        "upperBound": null,
+        "necessaryCondition": null
+      },
+      "solution": null,
+      "phases": {
+        "prepare": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "11 联 · 24 朝向 · full"
+        },
+        "lattice-tiling": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "lattice-packing": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "heuristic": {
+          "status": "done",
+          "elapsedMs": 4758,
+          "detail": "在 8 个周期盒上运行 8 线程多起点贪心 + LNS",
+          "summary": "最佳覆盖 363/396（91.6667%），未达到 100%"
+        },
+        "periodic-exact": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "heuristic 策略不执行周期盒精确穷举",
+          "summary": ""
+        },
+        "finalize": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "证书自检与结果汇总完成"
+        }
+      },
+      "stats": {
+        "nodes": 0,
+        "backtracks": 0,
+        "pruned": 0,
+        "placements": 0,
+        "restarts": 36652,
+        "iterations": 16450682,
+        "improvements": 6,
+        "densityPct": 91.6667,
+        "threads": 8,
+        "elapsedMs": 4759,
+        "heuristicRestarts": 36652,
+        "heuristicIterations": 16450682,
+        "heuristicImprovements": 6,
+        "latticeTilingTested": 0,
+        "latticePackingTested": 0,
+        "periodicBoxesTested": 0,
+        "periodicBoxesCompleted": 0,
+        "periodicBoxesTotal": 0
+      },
+      "limits": {
+        "timeMs": 5000,
+        "periodBudget": 512,
+        "heuristicBudget": 512,
+        "latticeMaxDet": 66,
+        "threads": 8
+      },
+      "warnings": 0,
+      "statsThreads": 8,
+      "engineInfo": {
+        "tiles": 1
+      }
+    },
+    {
+      "id": "inf-notched11-full-heuristic-5000-t1",
+      "kind": "infinite",
+      "label": "inf-notched11-full-heuristic-5000-t1",
+      "group": "线程对比",
+      "tiles": [
+        "notched11"
+      ],
+      "symmetry": "full",
+      "strategy": "heuristic",
+      "objective": null,
+      "box": null,
+      "timeMs": 5000,
+      "threads": 1,
+      "wallMs": 4755,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "parseErrors": 0,
+      "stderrTail": "",
+      "progressEvents": 6,
+      "traceEvents": 3,
+      "status": "ok",
+      "resultElapsedMs": 4752,
+      "verdict": {
+        "code": "no_tiling_found",
+        "title": "未发现完全密铺（预算内未穷尽）",
+        "proven": false,
+        "tone": "neutral"
+      },
+      "density": {
+        "percent": 91.3043,
+        "coveredCells": 462,
+        "periodCells": 506,
+        "fraction": "462/506",
+        "optimality": "best-found",
+        "method": "heuristic",
+        "certificateKind": "box-periodic",
+        "period": [
+          2,
+          11,
+          23
+        ],
+        "counts": [
+          42
+        ]
+      },
+      "tiling": {
+        "found": false,
+        "method": null,
+        "period": null,
+        "copies": 0,
+        "counts": [
+          0
+        ],
+        "certificateKind": null
+      },
+      "latticeTiling": {
+        "applicable": false,
+        "found": false,
+        "provenNoLatticeTiling": false,
+        "tested": 0,
+        "total": 0,
+        "periodBox": null,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "latticePacking": {
+        "applicable": false,
+        "found": false,
+        "provenOptimal": false,
+        "det": null,
+        "densityPct": 0,
+        "searchMaxDet": 66,
+        "periodBox": null,
+        "tested": 0,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "proof": {
+        "tilingStatus": "not-attempted",
+        "periodicSearch": {
+          "attempted": false,
+          "completed": false,
+          "timedOut": false,
+          "boxesTested": 0,
+          "boxesTotal": 0,
+          "boxesCompleted": 0,
+          "maxVolume": 512
+        },
+        "latticeTilingExhausted": false,
+        "latticePackingOptimal": false,
+        "densityIsGlobalOptimum": false,
+        "exhaustive": null,
+        "optimal": null,
+        "timedOut": null,
+        "lowerBound": null,
+        "upperBound": null,
+        "necessaryCondition": null
+      },
+      "solution": null,
+      "phases": {
+        "prepare": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "11 联 · 24 朝向 · full"
+        },
+        "lattice-tiling": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "lattice-packing": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "heuristic": {
+          "status": "done",
+          "elapsedMs": 4752,
+          "detail": "在 8 个周期盒上运行 1 线程多起点贪心 + LNS",
+          "summary": "最佳覆盖 462/506（91.3043%），未达到 100%"
+        },
+        "periodic-exact": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "heuristic 策略不执行周期盒精确穷举",
+          "summary": ""
+        },
+        "finalize": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "证书自检与结果汇总完成"
+        }
+      },
+      "stats": {
+        "nodes": 0,
+        "backtracks": 0,
+        "pruned": 0,
+        "placements": 0,
+        "restarts": 8423,
+        "iterations": 3788762,
+        "improvements": 5,
+        "densityPct": 91.3043,
+        "threads": 1,
+        "elapsedMs": 4752,
+        "heuristicRestarts": 8423,
+        "heuristicIterations": 3788762,
+        "heuristicImprovements": 5,
+        "latticeTilingTested": 0,
+        "latticePackingTested": 0,
+        "periodicBoxesTested": 0,
+        "periodicBoxesCompleted": 0,
+        "periodicBoxesTotal": 0
+      },
+      "limits": {
+        "timeMs": 5000,
+        "periodBudget": 512,
+        "heuristicBudget": 512,
+        "latticeMaxDet": 66,
+        "threads": 1
+      },
+      "warnings": 0,
+      "statsThreads": 1,
+      "engineInfo": {
+        "tiles": 1
+      }
+    },
+    {
+      "id": "inf-longarm11-full-heuristic-5000-t8",
+      "kind": "infinite",
+      "label": "inf-longarm11-full-heuristic-5000-t8",
+      "group": "线程对比",
+      "tiles": [
+        "longarm11"
+      ],
+      "symmetry": "full",
+      "strategy": "heuristic",
+      "objective": null,
+      "box": null,
+      "timeMs": 5000,
+      "threads": 8,
+      "wallMs": 4754,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "parseErrors": 0,
+      "stderrTail": "",
+      "progressEvents": 3,
+      "traceEvents": 3,
+      "status": "ok",
+      "resultElapsedMs": 4751,
+      "verdict": {
+        "code": "no_tiling_found",
+        "title": "未发现完全密铺（预算内未穷尽）",
+        "proven": false,
+        "tone": "neutral"
+      },
+      "density": {
+        "percent": 83.3333,
+        "coveredCells": 165,
+        "periodCells": 198,
+        "fraction": "165/198",
+        "optimality": "best-found",
+        "method": "heuristic",
+        "certificateKind": "box-periodic",
+        "period": [
+          3,
+          6,
+          11
+        ],
+        "counts": [
+          15
+        ]
+      },
+      "tiling": {
+        "found": false,
+        "method": null,
+        "period": null,
+        "copies": 0,
+        "counts": [
+          0
+        ],
+        "certificateKind": null
+      },
+      "latticeTiling": {
+        "applicable": false,
+        "found": false,
+        "provenNoLatticeTiling": false,
+        "tested": 0,
+        "total": 0,
+        "periodBox": null,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "latticePacking": {
+        "applicable": false,
+        "found": false,
+        "provenOptimal": false,
+        "det": null,
+        "densityPct": 0,
+        "searchMaxDet": 66,
+        "periodBox": null,
+        "tested": 0,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "proof": {
+        "tilingStatus": "not-attempted",
+        "periodicSearch": {
+          "attempted": false,
+          "completed": false,
+          "timedOut": false,
+          "boxesTested": 0,
+          "boxesTotal": 0,
+          "boxesCompleted": 0,
+          "maxVolume": 512
+        },
+        "latticeTilingExhausted": false,
+        "latticePackingOptimal": false,
+        "densityIsGlobalOptimum": false,
+        "exhaustive": null,
+        "optimal": null,
+        "timedOut": null,
+        "lowerBound": null,
+        "upperBound": null,
+        "necessaryCondition": null
+      },
+      "solution": null,
+      "phases": {
+        "prepare": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "11 联 · 24 朝向 · full"
+        },
+        "lattice-tiling": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "lattice-packing": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "heuristic": {
+          "status": "done",
+          "elapsedMs": 4751,
+          "detail": "在 8 个周期盒上运行 8 线程多起点贪心 + LNS",
+          "summary": "最佳覆盖 165/198（83.3333%），未达到 100%"
+        },
+        "periodic-exact": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "heuristic 策略不执行周期盒精确穷举",
+          "summary": ""
+        },
+        "finalize": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "证书自检与结果汇总完成"
+        }
+      },
+      "stats": {
+        "nodes": 0,
+        "backtracks": 0,
+        "pruned": 0,
+        "placements": 0,
+        "restarts": 15875,
+        "iterations": 7571778,
+        "improvements": 6,
+        "densityPct": 83.3333,
+        "threads": 8,
+        "elapsedMs": 4751,
+        "heuristicRestarts": 15875,
+        "heuristicIterations": 7571778,
+        "heuristicImprovements": 6,
+        "latticeTilingTested": 0,
+        "latticePackingTested": 0,
+        "periodicBoxesTested": 0,
+        "periodicBoxesCompleted": 0,
+        "periodicBoxesTotal": 0
+      },
+      "limits": {
+        "timeMs": 5000,
+        "periodBudget": 512,
+        "heuristicBudget": 512,
+        "latticeMaxDet": 66,
+        "threads": 8
+      },
+      "warnings": 0,
+      "statsThreads": 8,
+      "engineInfo": {
+        "tiles": 1
+      }
+    },
+    {
+      "id": "inf-longarm11-full-heuristic-5000-t1",
+      "kind": "infinite",
+      "label": "inf-longarm11-full-heuristic-5000-t1",
+      "group": "线程对比",
+      "tiles": [
+        "longarm11"
+      ],
+      "symmetry": "full",
+      "strategy": "heuristic",
+      "objective": null,
+      "box": null,
+      "timeMs": 5000,
+      "threads": 1,
+      "wallMs": 4763,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "parseErrors": 0,
+      "stderrTail": "",
+      "progressEvents": 4,
+      "traceEvents": 3,
+      "status": "ok",
+      "resultElapsedMs": 4759,
+      "verdict": {
+        "code": "no_tiling_found",
+        "title": "未发现完全密铺（预算内未穷尽）",
+        "proven": false,
+        "tone": "neutral"
+      },
+      "density": {
+        "percent": 83.3333,
+        "coveredCells": 165,
+        "periodCells": 198,
+        "fraction": "165/198",
+        "optimality": "best-found",
+        "method": "heuristic",
+        "certificateKind": "box-periodic",
+        "period": [
+          3,
+          6,
+          11
+        ],
+        "counts": [
+          15
+        ]
+      },
+      "tiling": {
+        "found": false,
+        "method": null,
+        "period": null,
+        "copies": 0,
+        "counts": [
+          0
+        ],
+        "certificateKind": null
+      },
+      "latticeTiling": {
+        "applicable": false,
+        "found": false,
+        "provenNoLatticeTiling": false,
+        "tested": 0,
+        "total": 0,
+        "periodBox": null,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "latticePacking": {
+        "applicable": false,
+        "found": false,
+        "provenOptimal": false,
+        "det": null,
+        "densityPct": 0,
+        "searchMaxDet": 66,
+        "periodBox": null,
+        "tested": 0,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "proof": {
+        "tilingStatus": "not-attempted",
+        "periodicSearch": {
+          "attempted": false,
+          "completed": false,
+          "timedOut": false,
+          "boxesTested": 0,
+          "boxesTotal": 0,
+          "boxesCompleted": 0,
+          "maxVolume": 512
+        },
+        "latticeTilingExhausted": false,
+        "latticePackingOptimal": false,
+        "densityIsGlobalOptimum": false,
+        "exhaustive": null,
+        "optimal": null,
+        "timedOut": null,
+        "lowerBound": null,
+        "upperBound": null,
+        "necessaryCondition": null
+      },
+      "solution": null,
+      "phases": {
+        "prepare": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "11 联 · 24 朝向 · full"
+        },
+        "lattice-tiling": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "lattice-packing": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "heuristic": {
+          "status": "done",
+          "elapsedMs": 4759,
+          "detail": "在 8 个周期盒上运行 1 线程多起点贪心 + LNS",
+          "summary": "最佳覆盖 165/198（83.3333%），未达到 100%"
+        },
+        "periodic-exact": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "heuristic 策略不执行周期盒精确穷举",
+          "summary": ""
+        },
+        "finalize": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "证书自检与结果汇总完成"
+        }
+      },
+      "stats": {
+        "nodes": 0,
+        "backtracks": 0,
+        "pruned": 0,
+        "placements": 0,
+        "restarts": 3600,
+        "iterations": 1726006,
+        "improvements": 6,
+        "densityPct": 83.3333,
+        "threads": 1,
+        "elapsedMs": 4759,
+        "heuristicRestarts": 3600,
+        "heuristicIterations": 1726006,
+        "heuristicImprovements": 6,
+        "latticeTilingTested": 0,
+        "latticePackingTested": 0,
+        "periodicBoxesTested": 0,
+        "periodicBoxesCompleted": 0,
+        "periodicBoxesTotal": 0
+      },
+      "limits": {
+        "timeMs": 5000,
+        "periodBudget": 512,
+        "heuristicBudget": 512,
+        "latticeMaxDet": 66,
+        "threads": 1
+      },
+      "warnings": 0,
+      "statsThreads": 1,
+      "engineInfo": {
+        "tiles": 1
+      }
+    },
+    {
+      "id": "inf-zigzag10-full-heuristic-3000-t8",
+      "kind": "infinite",
+      "label": "inf-zigzag10-full-heuristic-3000-t8",
+      "group": "线程对比",
+      "tiles": [
+        "zigzag10"
+      ],
+      "symmetry": "full",
+      "strategy": "heuristic",
+      "objective": null,
+      "box": null,
+      "timeMs": 3000,
+      "threads": 8,
+      "wallMs": 407,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "parseErrors": 0,
+      "stderrTail": "",
+      "progressEvents": 3,
+      "traceEvents": 3,
+      "status": "ok",
+      "resultElapsedMs": 404,
+      "verdict": {
+        "code": "tiles",
+        "title": "可密铺 · 已构造证明",
+        "proven": true,
+        "tone": "success"
+      },
+      "density": {
+        "percent": 100,
+        "coveredCells": 100,
+        "periodCells": 100,
+        "fraction": "100/100",
+        "optimality": "proven-tiling",
+        "method": "heuristic",
+        "certificateKind": "box-periodic",
+        "period": [
+          4,
+          5,
+          5
+        ],
+        "counts": [
+          10
+        ]
+      },
+      "tiling": {
+        "found": true,
+        "method": "heuristic",
+        "period": [
+          4,
+          5,
+          5
+        ],
+        "copies": 10,
+        "counts": [
+          10
+        ],
+        "certificateKind": "box-periodic"
+      },
+      "latticeTiling": {
+        "applicable": false,
+        "found": false,
+        "provenNoLatticeTiling": false,
+        "tested": 0,
+        "total": 0,
+        "periodBox": null,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "latticePacking": {
+        "applicable": false,
+        "found": false,
+        "provenOptimal": false,
+        "det": null,
+        "densityPct": 0,
+        "searchMaxDet": 60,
+        "periodBox": null,
+        "tested": 0,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "proof": {
+        "tilingStatus": "certified",
+        "periodicSearch": {
+          "attempted": false,
+          "completed": false,
+          "timedOut": false,
+          "boxesTested": 0,
+          "boxesTotal": 0,
+          "boxesCompleted": 0,
+          "maxVolume": 512
+        },
+        "latticeTilingExhausted": false,
+        "latticePackingOptimal": false,
+        "densityIsGlobalOptimum": true,
+        "exhaustive": null,
+        "optimal": null,
+        "timedOut": null,
+        "lowerBound": null,
+        "upperBound": null,
+        "necessaryCondition": null
+      },
+      "solution": null,
+      "phases": {
+        "prepare": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "10 联 · 48 朝向 · full"
+        },
+        "lattice-tiling": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "lattice-packing": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "heuristic": {
+          "status": "done",
+          "elapsedMs": 404,
+          "detail": "在 8 个周期盒上运行 8 线程多起点贪心 + LNS",
+          "summary": "启发式达到 100%：在 4×5×5 周期盒构造 10 块完全密铺"
+        },
+        "periodic-exact": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "heuristic 策略不执行周期盒精确穷举",
+          "summary": ""
+        },
+        "finalize": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "证书自检与结果汇总完成"
+        }
+      },
+      "stats": {
+        "nodes": 0,
+        "backtracks": 0,
+        "pruned": 0,
+        "placements": 0,
+        "restarts": 195,
+        "iterations": 90918,
+        "improvements": 5,
+        "densityPct": 100,
+        "threads": 8,
+        "elapsedMs": 404,
+        "heuristicRestarts": 195,
+        "heuristicIterations": 90918,
+        "heuristicImprovements": 5,
+        "latticeTilingTested": 0,
+        "latticePackingTested": 0,
+        "periodicBoxesTested": 0,
+        "periodicBoxesCompleted": 0,
+        "periodicBoxesTotal": 0
+      },
+      "limits": {
+        "timeMs": 3000,
+        "periodBudget": 512,
+        "heuristicBudget": 512,
+        "latticeMaxDet": 60,
+        "threads": 8
+      },
+      "warnings": 0,
+      "statsThreads": 8,
+      "engineInfo": {
+        "tiles": 1
+      }
+    },
+    {
+      "id": "inf-zigzag10-full-heuristic-3000-t1",
+      "kind": "infinite",
+      "label": "inf-zigzag10-full-heuristic-3000-t1",
+      "group": "线程对比",
+      "tiles": [
+        "zigzag10"
+      ],
+      "symmetry": "full",
+      "strategy": "heuristic",
+      "objective": null,
+      "box": null,
+      "timeMs": 3000,
+      "threads": 1,
+      "wallMs": 2865,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "parseErrors": 0,
+      "stderrTail": "",
+      "progressEvents": 5,
+      "traceEvents": 3,
+      "status": "ok",
+      "resultElapsedMs": 2862,
+      "verdict": {
+        "code": "no_tiling_found",
+        "title": "未发现完全密铺（预算内未穷尽）",
+        "proven": false,
+        "tone": "neutral"
+      },
+      "density": {
+        "percent": 90,
+        "coveredCells": 90,
+        "periodCells": 100,
+        "fraction": "90/100",
+        "optimality": "best-found",
+        "method": "heuristic",
+        "certificateKind": "box-periodic",
+        "period": [
+          4,
+          5,
+          5
+        ],
+        "counts": [
+          9
+        ]
+      },
+      "tiling": {
+        "found": false,
+        "method": null,
+        "period": null,
+        "copies": 0,
+        "counts": [
+          0
+        ],
+        "certificateKind": null
+      },
+      "latticeTiling": {
+        "applicable": false,
+        "found": false,
+        "provenNoLatticeTiling": false,
+        "tested": 0,
+        "total": 0,
+        "periodBox": null,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "latticePacking": {
+        "applicable": false,
+        "found": false,
+        "provenOptimal": false,
+        "det": null,
+        "densityPct": 0,
+        "searchMaxDet": 60,
+        "periodBox": null,
+        "tested": 0,
+        "summary": "仅平移单骨牌适用；当前不适用。"
+      },
+      "proof": {
+        "tilingStatus": "not-attempted",
+        "periodicSearch": {
+          "attempted": false,
+          "completed": false,
+          "timedOut": false,
+          "boxesTested": 0,
+          "boxesTotal": 0,
+          "boxesCompleted": 0,
+          "maxVolume": 512
+        },
+        "latticeTilingExhausted": false,
+        "latticePackingOptimal": false,
+        "densityIsGlobalOptimum": false,
+        "exhaustive": null,
+        "optimal": null,
+        "timedOut": null,
+        "lowerBound": null,
+        "upperBound": null,
+        "necessaryCondition": null
+      },
+      "solution": null,
+      "phases": {
+        "prepare": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "10 联 · 48 朝向 · full"
+        },
+        "lattice-tiling": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "lattice-packing": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "仅平移单骨牌适用；当前为 full 或多种骨牌",
+          "summary": ""
+        },
+        "heuristic": {
+          "status": "done",
+          "elapsedMs": 2862,
+          "detail": "在 8 个周期盒上运行 1 线程多起点贪心 + LNS",
+          "summary": "最佳覆盖 90/100（90.0%），未达到 100%"
+        },
+        "periodic-exact": {
+          "status": "skipped",
+          "elapsedMs": 0,
+          "detail": "heuristic 策略不执行周期盒精确穷举",
+          "summary": ""
+        },
+        "finalize": {
+          "status": "done",
+          "elapsedMs": 0,
+          "detail": "",
+          "summary": "证书自检与结果汇总完成"
+        }
+      },
+      "stats": {
+        "nodes": 0,
+        "backtracks": 0,
+        "pruned": 0,
+        "placements": 0,
+        "restarts": 427,
+        "iterations": 208195,
+        "improvements": 5,
+        "densityPct": 90,
+        "threads": 1,
+        "elapsedMs": 2862,
+        "heuristicRestarts": 427,
+        "heuristicIterations": 208195,
+        "heuristicImprovements": 5,
+        "latticeTilingTested": 0,
+        "latticePackingTested": 0,
+        "periodicBoxesTested": 0,
+        "periodicBoxesCompleted": 0,
+        "periodicBoxesTotal": 0
+      },
+      "limits": {
+        "timeMs": 3000,
+        "periodBudget": 512,
+        "heuristicBudget": 512,
+        "latticeMaxDet": 60,
+        "threads": 1
+      },
+      "warnings": 0,
+      "statsThreads": 1,
+      "engineInfo": {
+        "tiles": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,848 @@
+{
+  "timestamp": "2026-12-15T10:55:49.175Z",
+  "engine": "$HOME/Documents/deepseek harness/三维多连骨牌/engine/bin/polycube-engine",
+  "engineSha256": "3f8c3110f2239eac422b82c17dbe8f66f434974bb53af73e5da7a1857aba7b0b",
+  "node": "v24.15.0",
+  "platform": "darwin 27.2.0 arm64",
+  "quick": false,
+  "totalMs": 56466,
+  "counts": {
+    "pass": 104,
+    "warn": 0,
+    "fail": 0
+  },
+  "scenarios": [
+    {
+      "id": "canon-preset-single",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-domino",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-bar4",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-l-tromino",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-square4",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-t-tetromino",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-cross7",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-corner7",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-chiral7",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-cube8",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-p-prism10",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-u-prism10",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-zigzag10",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-notched11",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-longarm11",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-preset-tower12",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-translated-notched11",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-mirrored-chiral7",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-rotated-chiral7",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-negative-cross7",
+      "suite": "canonicalize",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-invalid-disconnected",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-invalid-duplicate",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-invalid-empty",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-invalid-too-many",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-invalid-noninteger",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-invalid-short-tuple",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-invalid-bbox25",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "canon-invalid-diagonal-only",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-single-trans-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-domino-trans-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-ltromino-trans-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-pprism10-trans-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-notched11-trans-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 5,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-chiral7-trans-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 3,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-uprism10-trans-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 3405,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-zigzag10-trans-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 3409,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-longarm11-trans-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 3894,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-cube8-full-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 25,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-pprism10-full-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 31,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-notched11-full-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 4622,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-longarm11-full-heuristic",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 3815,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-zigzag10-full-exact",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 5095,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-longarm11-rotations-exact",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 8561,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-longarm11-rotations-auto-pb128",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 2773,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-pprism10-trans-heuristic",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 174,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-cross7-rotations-heuristic",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 2858,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-single-domino-full-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 4,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-ltromino-domino-full-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 4,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-pprism10-single-full-auto-false",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 5,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-uprism10-single-full-auto",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 5,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-pprism10-domino-trans-exact",
+      "suite": "infinite",
+      "status": "PASS",
+      "wallMs": 18,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-2x2x2-single-tiling",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-2x2x2-single-maxcov",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x3-domino-tiling",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x3-domino-maxcov",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x3-domino-maxcov-translations",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-2x2x2-ltromino-maxcov",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x2-ttetromino-tiling",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x2-ttetromino-maxcov",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-2x2x2-single-domino-min11",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-2x2x2-single-domino-max22",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x2-single-domino-ltromino-min111",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x2-single-domino-ltromino-maxdom1",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x2-single-domino-min11",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-1x1x1-domino-maxcov",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-2x3x2-chiral7-maxcov",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-2x2x2-domino-tiling",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x2-ltromino-maxcov",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x2-single-domino-tiling",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x2-single-domino-requireall",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x3-ltromino-maxcov",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-2x2x2-ttetromino-maxcov",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-3x3x2-square4-maxcov",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-2x3x2-corner7-maxcov",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-5x5x5-notched11-tiling",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-5x5x5-zigzag10-tiling",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-4x4x4-corner7-tiling",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-f-shifted-2x2x2-single-domino-min11",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-ref-auto-f-3x3x2-single-domino-ltromino-min111",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 24,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-5x5x5-notched11-maxcov-auto",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 6652,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-5x5x5-notched11-tiling-auto",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 360,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-5x5x5-zigzag10-maxcov-auto",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 5703,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-5x5x5-notched11-maxcov-heuristic",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 3819,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-5x5x5-notched11-single-tiling",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 26,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-4x4x4-corner7-tiling-exact",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-2x2x2-cube8-tiling-auto",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-5x3x2-pprism10-tiling-auto",
+      "suite": "finite",
+      "status": "PASS",
+      "wallMs": 912,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-invalid-zero-tiles",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-invalid-five-tiles",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-invalid-symmetry",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-invalid-strategy",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-invalid-timeMs-low",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-invalid-threads",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-invalid-disconnected-tile",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-invalid-periodBudget",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "inf-invalid-65-tile",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-invalid-box-zero",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-invalid-box-17",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 2,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-invalid-boxcells-2049",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-invalid-objective",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-invalid-minmax",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-invalid-five-tiles",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-invalid-mincounts-len",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    },
+    {
+      "id": "fin-invalid-timeMs-high",
+      "suite": "invalid",
+      "status": "PASS",
+      "wallMs": 1,
+      "failures": [],
+      "warnings": []
+    }
+  ]
+}

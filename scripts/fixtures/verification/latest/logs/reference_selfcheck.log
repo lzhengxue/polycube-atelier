@@ -1,0 +1,140 @@
+wrote fixtures: scripts/fixtures/reference_cases.json (77710 bytes)
+==============================================================================
+独立参考结果摘要（reference_verify.py）
+==============================================================================
+HNF 计数: n=1→1, n=2→7, n=3→13, n=4→35, n=5→31, n=7→57, n=8→155, n=10→217, n=11→133, n=12→455
+
+[仅平移单骨牌 · 格点结论]
+preset          n  tiling?    bases    detPack density% minPeriodBox    
+single          1      yes      1/1          1 100.0000 [1, 1, 1]       
+domino          2      yes      4/7          2 100.0000 [2, 1, 1]       
+bar4            4      yes    16/35          4 100.0000 [4, 1, 1]       
+l-tromino       3      yes     3/13          3 100.0000 [3, 3, 1]       
+square4         4      yes    12/35          4 100.0000 [2, 2, 1]       
+t-tetromino     4      yes     4/35          4 100.0000 [4, 2, 1]       
+cross7          7      yes     8/57          7 100.0000 [7, 7, 7]       
+corner7         7      yes     2/57          7 100.0000 [7, 7, 7]       
+chiral7         7      yes     2/57          7 100.0000 [7, 7, 7]       
+cube8           8      yes   25/155          8 100.0000 [2, 2, 2]       
+p-prism10      10      yes    8/217         10 100.0000 [5, 5, 2]       
+u-prism10      10       no    0/217         12  83.3333 [3, 2, 2]       
+zigzag10       10       no    0/217         12  83.3333 [12, 12, 4]     
+notched11      11      yes    2/133         11 100.0000 [11, 11, 11]    
+longarm11      11       no    0/133         13  84.6154 [13, 13, 13]    
+tower12        12      yes   44/455         12 100.0000 [3, 2, 2]       
+
+[小盒有限空间 · 独立精确参考]
+case                                       box          maxCov  tiling boxCells counts      
+f-2x2x2-single-tiling                      2x2x2             8    True        8 [8]         
+f-2x2x2-single-maxcov                      2x2x2             8    True        8 [8]         
+f-3x3x3-domino-tiling                      3x3x3            26   False       27 [13]        
+f-3x3x3-domino-maxcov                      3x3x3            26   False       27 [13]        
+f-3x3x3-domino-maxcov-translations         3x3x3            18   False       27 [9]         
+f-2x2x2-ltromino-maxcov                    2x2x2             6   False        8 [2]         
+f-3x3x2-ttetromino-tiling                  3x3x2            16   False       18 [4]         
+f-3x3x2-ttetromino-maxcov                  3x3x2            16   False       18 [4]         
+f-2x2x2-single-domino-min11                2x2x2             8    True        8 [6, 1]      
+f-2x2x2-single-domino-max22                2x2x2             6   False        8 [2, 2]      
+f-3x3x2-single-domino-ltromino-min111      3x3x2            18    True       18 [13, 1, 1]  
+f-3x3x2-single-domino-ltromino-maxdom1     3x3x2            18    True       18 [13, 1, 1]  
+f-3x3x2-single-domino-min11                3x3x2            18    True       18 [16, 1]     
+f-1x1x1-domino-maxcov                      1x1x1             0   False        1 [0]         
+f-2x3x2-chiral7-maxcov                     2x3x2             0   False       12 [0]         
+f-2x2x2-domino-tiling                      2x2x2             8    True        8 [4]         
+f-3x3x2-ltromino-maxcov                    3x3x2            18    True       18 [6]         
+f-3x3x2-single-domino-tiling               3x3x2            18    True       18 [16, 1]     
+f-3x3x2-single-domino-requireall           3x3x2            18    True       18 [18, 0]     
+f-3x3x3-ltromino-maxcov                    3x3x3            27    True       27 [9]         
+f-2x2x2-ttetromino-maxcov                  2x2x2             0   False        8 [0]         
+f-3x3x2-square4-maxcov                     3x3x2            16   False       18 [4]         
+f-2x3x2-corner7-maxcov                     2x3x2             7   False       12 [1]         
+f-5x5x5-notched11-tiling                   5x5x5             —   False      125 None        
+f-5x5x5-zigzag10-tiling                    5x5x5             —   False      125 None        
+f-4x4x4-corner7-tiling                     4x4x4             —   False       64 None        
+f-shifted-2x2x2-single-domino-min11        2x2x2             8    True        8 [6, 1]      
+
+[周期盒精确覆盖 · 独立参考]
+p-cube8-2x2x2                        box=2x2x2      tiles=cube8      sym=full         tiling=True pieces=1
+p-pprism10-2x5x2                     box=2x5x2      tiles=p-prism10  sym=full         tiling=True pieces=2
+p-pprism10-2x5x2-rotations           box=2x5x2      tiles=p-prism10  sym=rotations    tiling=True pieces=2
+p-pprism10-2x5x2-translations        box=2x5x2      tiles=p-prism10  sym=translations tiling=False pieces=0
+p-pprism10-5x5x2                     box=5x5x2      tiles=p-prism10  sym=full         tiling=True pieces=5
+p-ltromino-2x2x2                     box=2x2x2      tiles=l-tromino  sym=full         tiling=False pieces=0
+p-square4-2x2x1                      box=2x2x1      tiles=square4    sym=full         tiling=True pieces=1
+p-domino-1x2x1                       box=1x2x1      tiles=domino     sym=full         tiling=True pieces=1
+p-single-1x1x1                       box=1x1x1      tiles=single     sym=full         tiling=True pieces=1
+
+[规范化] 16 个预设；手性预设: chiral7
+==============================================================================
+[self-check] 1) HNF 计数公式 Σ_{a·d·f=D} d·f²
+  PASS hnf_count(1)=1 (got 1)
+  PASS hnf_bases(1) 数量=1
+  PASS hnf_count(2)=7 (got 7)
+  PASS hnf_bases(2) 数量=7
+  PASS hnf_count(3)=13 (got 13)
+  PASS hnf_bases(3) 数量=13
+  PASS hnf_count(4)=35 (got 35)
+  PASS hnf_bases(4) 数量=35
+  PASS hnf_count(11)=133 (got 133)
+  PASS hnf_bases(11) 数量=133
+[self-check] 2) 顺序约化 vs 朴素取模
+  PASS B=[[1,1,0],[0,2,0],[0,0,2]] 对 A={(0,0,0),(1,0,0)} 正确约化单射
+  PASS 同一例朴素取模误判碰撞
+  PASS 同一 B 对 A={(0,0,0),(1,1,0),(0,0,1),(1,1,1)} 正确约化碰撞
+  PASS (1,1,0) ∈ L 且 (0,0,0) 与 (1,1,0) 同陪集
+  PASS 周期 P=(2, 2, 2) 属于 L (B=[[1, 1, 0], [0, 2, 0], [0, 0, 2]])
+  PASS 周期 P=(2, 2, 2) 在轴上最小
+  PASS 周期 P=(2, 4, 2) 属于 L (B=[[1, 0, 1], [0, 2, 1], [0, 0, 2]])
+  PASS 周期 P=(2, 4, 2) 在轴上最小
+  PASS 周期 P=(2, 2, 2) 属于 L (B=[[2, 0, 0], [0, 2, 0], [0, 0, 2]])
+  PASS 周期 P=(2, 2, 2) 在轴上最小
+[self-check] 3) 预设规范化与手性
+  PASS 预设数量 >= 15 (got 16)
+  PASS chiral7 chiral=true
+  PASS chiral7 rotations=24, full=48
+  PASS p-prism10 n=10 面连通/规范化有效
+  PASS u-prism10 n=10 面连通/规范化有效
+  PASS zigzag10 n=10 面连通/规范化有效
+  PASS notched11 n=11 面连通/规范化有效
+  PASS longarm11 n=11 面连通/规范化有效
+  PASS chiral7 n=7 面连通/规范化有效
+[self-check] 4) 仅平移单骨牌格点结论（交叉核对 lead 清单）
+  PASS single 格点密铺=True (独立: True, 基 1/1)
+  PASS domino 格点密铺=True (独立: True, 基 4/7)
+  PASS bar4 格点密铺=True (独立: True, 基 16/35)
+  PASS l-tromino 格点密铺=True (独立: True, 基 3/13)
+  PASS square4 格点密铺=True (独立: True, 基 12/35)
+  PASS t-tetromino 格点密铺=True (独立: True, 基 4/35)
+  PASS cross7 格点密铺=True (独立: True, 基 8/57)
+  PASS corner7 格点密铺=True (独立: True, 基 2/57)
+  PASS chiral7 格点密铺=True (独立: True, 基 2/57)
+  PASS cube8 格点密铺=True (独立: True, 基 25/155)
+  PASS p-prism10 格点密铺=True (独立: True, 基 8/217)
+  PASS u-prism10 格点密铺=False (独立: False, 基 0/217)
+  PASS u-prism10 无格点密铺且最小格点堆积 det=12 (独立: 12, 83.3333%)
+  PASS zigzag10 格点密铺=False (独立: False, 基 0/217)
+  PASS zigzag10 无格点密铺且最小格点堆积 det=12 (独立: 12, 83.3333%)
+  PASS notched11 格点密铺=True (独立: True, 基 2/133)
+  PASS longarm11 格点密铺=False (独立: False, 基 0/133)
+  PASS longarm11 无格点密铺且最小格点堆积 det=13 (独立: 13, 84.6154%)
+  PASS tower12 格点密铺=True (独立: True, 基 44/455)
+[self-check] 5) 小盒有限空间已知最优值
+  PASS box=[2, 2, 2] tiles=['single'] sym=full min=[0] max=[None] -> maxCov=8 tiling=True (独立: 8/True)
+  PASS box=[3, 3, 3] tiles=['domino'] sym=full min=[0] max=[None] -> maxCov=26 tiling=False (独立: 26/False)
+  PASS box=[3, 3, 3] tiles=['domino'] sym=translations min=[0] max=[None] -> maxCov=18 tiling=False (独立: 18/False)
+  PASS box=[2, 2, 2] tiles=['l-tromino'] sym=full min=[0] max=[None] -> maxCov=6 tiling=False (独立: 6/False)
+  PASS box=[3, 3, 2] tiles=['t-tetromino'] sym=full min=[0] max=[None] -> maxCov=16 tiling=False (独立: 16/False)
+  PASS box=[2, 2, 2] tiles=['single', 'domino'] sym=full min=[1, 1] max=[None, None] -> maxCov=8 tiling=True (独立: 8/True)
+  PASS box=[2, 2, 2] tiles=['single', 'domino'] sym=full min=[0, 0] max=[2, 2] -> maxCov=6 tiling=False (独立: 6/False)
+  PASS box=[3, 3, 2] tiles=['single', 'domino', 'l-tromino'] sym=full min=[1, 1, 1] max=[None, None, None] -> maxCov=18 tiling=True (独立: 18/True)
+  PASS box=[3, 3, 2] tiles=['single', 'domino', 'l-tromino'] sym=full min=[1, 1, 1] max=[None, 1, None] -> maxCov=18 tiling=True (独立: 18/True)
+  PASS box=[1, 1, 1] tiles=['domino'] sym=full min=[0] max=[None] -> maxCov=0 tiling=False (独立: 0/False)
+[self-check] 6) 周期盒精确覆盖已知用例
+  PASS periodic box=[2, 2, 2] tiles=['cube8'] sym=full tiling=True (独立: True)
+  PASS periodic box=[2, 5, 2] tiles=['p-prism10'] sym=full tiling=True (独立: True)
+  PASS periodic box=[2, 5, 2] tiles=['p-prism10'] sym=rotations tiling=True (独立: True)
+  PASS periodic box=[2, 5, 2] tiles=['p-prism10'] sym=translations tiling=False (独立: False)
+  PASS periodic box=[5, 5, 2] tiles=['p-prism10'] sym=full tiling=True (独立: True)
+  PASS periodic box=[2, 2, 2] tiles=['l-tromino'] sym=full tiling=False (独立: False)
+  PASS periodic box=[2, 2, 1] tiles=['square4'] sym=full tiling=True (独立: True)
+[self-check] OK (0 failures)

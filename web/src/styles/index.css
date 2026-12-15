@@ -1,0 +1,7 @@
+/* 全局样式入口：顺序为 令牌 → 基础原子 → 外壳 → 编辑器 → 视口 → 研究插槽 */
+@import './tokens.css';
+@import './base.css';
+@import './shell.css';
+@import './editor.css';
+@import './viewport.css';
+@import './research-slot.css';

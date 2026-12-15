@@ -1,0 +1,74 @@
+/* ==========================================================================
+   设计令牌 · 暗夜精密实验室 / 计算几何工作台
+   颜色、字体、圆角、阴影与动效曲线统一出口。T6 的研究面板与回放样式请复用这些变量。
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* 背景与墨色 */
+  --bg-void: #04060b;
+  --bg-0: #070a10;
+  --bg-1: #0a0f18;
+  --bg-2: #0e1522;
+  --bg-3: #131c2c;
+  --ink-0: #f2f8fc;
+  --ink-1: #cbd9e6;
+  --ink-2: #94a7bb;
+  --ink-3: #6a7e93;
+  --ink-4: #495b6e;
+
+  /* 主色与语义色 */
+  --mint: #4fe3c1;
+  --mint-strong: #34f0cb;
+  --mint-soft: rgba(79, 227, 193, 0.12);
+  --amber: #ffb454;
+  --amber-soft: rgba(255, 180, 84, 0.12);
+  --coral: #ff6f86;
+  --coral-soft: rgba(255, 111, 134, 0.12);
+  --violet: #9b9bff;
+  --violet-soft: rgba(155, 155, 255, 0.12);
+  --sky: #6fc8ff;
+  --sky-soft: rgba(111, 200, 255, 0.12);
+
+  /* 骨牌类型固定配色（下标 = roster 类型 type） */
+  --type-0: #45e0c4;
+  --type-1: #ffb454;
+  --type-2: #9b9bff;
+  --type-3: #ff7891;
+
+  /* 表面与描边 */
+  --glass-panel: linear-gradient(180deg, rgba(17, 26, 42, 0.82) 0%, rgba(8, 12, 21, 0.9) 100%);
+  --glass-card: linear-gradient(180deg, rgba(21, 32, 50, 0.6) 0%, rgba(9, 14, 23, 0.74) 100%);
+  --glass-chip: linear-gradient(180deg, rgba(10, 16, 27, 0.8) 0%, rgba(6, 10, 17, 0.84) 100%);
+  --field-bg: rgba(4, 8, 14, 0.58);
+  --stroke: rgba(148, 190, 225, 0.12);
+  --stroke-soft: rgba(148, 190, 225, 0.07);
+  --stroke-strong: rgba(172, 214, 240, 0.24);
+  --stroke-mint: rgba(79, 227, 193, 0.4);
+  --stroke-amber: rgba(255, 180, 84, 0.35);
+  --stroke-coral: rgba(255, 111, 134, 0.35);
+
+  /* 圆角与阴影 */
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+  --radius-xs: 6px;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 16px 40px -26px rgba(0, 0, 0, 0.85);
+  --shadow-float: 0 28px 70px -28px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(150, 200, 235, 0.04) inset;
+  --shadow-modal: 0 40px 120px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --glow-mint: 0 0 24px -6px rgba(79, 227, 193, 0.55);
+
+  /* 字体 */
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', system-ui,
+    -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Avenir Next', 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Helvetica Neue', sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', 'Cascadia Code', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* 动效 */
+  --ease-out: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.44, 1);
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
+  --dur-slow: 440ms;
+}
