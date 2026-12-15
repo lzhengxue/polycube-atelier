@@ -242,5 +242,5 @@ bash "scripts/install_desktop.sh"
 ## 创作声明
 
 - **由 DeepSeek 模型与 DSH（DeepSeek Harness）创造**：本项目的代码、算法、三维界面、测试、基准、截图与文档，由 DeepSeek 模型 **DeepSeek-V4.1-flash-1214** 驱动并在 DSH（DeepSeek Harness）中完成；执行代理固定使用 DeepSeek-V4.1-Flash（预设锁定）。
-- **项目经理插件发挥了实际作用**：本项目的需求拆解、里程碑与任务规划、并行代理派单、质量门槛、风险与证明边界决策、独立验证组织、真实浏览器验收与最终交付，均由 DSH 的项目经理插件（`dsh-project-manager`，PM / Project Manager 工具链）负责推进与记录。
+- **项目经理插件发挥了实际作用**：本项目的需求拆解、里程碑与任务规划、并行代理派单、质量门槛、风险与证明边界决策、独立验证组织、真实浏览器验收与最终交付，均由 DSH 的项目经理插件 [dsh-project-manager](https://github.com/lzhengxue/dsh-project-manager)（PM / Project Manager 工具链）负责推进与记录。
 - 所有可密铺性/最优性结论均以可复核证书、独立验证器与已穷尽的搜索范围为准；未决结果如实标注为“预算内未穷尽”。
